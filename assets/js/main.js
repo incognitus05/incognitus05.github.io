@@ -7,13 +7,13 @@
 !(function($) {
     "use strict";
 
-    // Smooth, consistent scroll (ease-in-out, max ~0.95s regardless of distance)
+    // Smooth, consistent scroll (ease-in-out, max ~1.2s regardless of distance)
     function fastScrollTo(y) {
         var html = document.documentElement;
         var start = window.pageYOffset, dist = y - start;
         if (Math.abs(dist) < 2) return;
         if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { window.scrollTo(0, y); return; }
-        var dur = Math.min(950, 450 + Math.abs(dist) / 16), t0 = null;
+        var dur = Math.min(1200, 600 + Math.abs(dist) / 12), t0 = null;
         var prev = html.style.scrollBehavior;
         html.style.scrollBehavior = 'auto';
         function step(ts) {
