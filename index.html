@@ -28,7 +28,7 @@
     <link href="assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet">
     <link href="assets/vendor/aos/aos.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
-    <link href="assets/css/modern.css?v=37" rel="stylesheet">
+    <link href="assets/css/modern.css?v=39" rel="stylesheet">
     <script>
         try { if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
     </script>
@@ -786,10 +786,6 @@ State University <sup><i style="color: #0563bb;" class="fa fa-external-link" sty
                     </div>
                     <div class="contact-card">
                         <a class="contact-email" href="mailto:rahulsheth2012@gmail.com">rahulsheth2012@gmail.com</a>
-                        <div class="contact-actions">
-                            <button class="btn-copy" type="button" data-email="rahulsheth2012@gmail.com"><i class="bx bx-copy"></i><span>Copy email</span></button>
-                            <a class="btn-mail" href="mailto:rahulsheth2012@gmail.com"><i class="bx bx-envelope"></i><span>Email me</span></a>
-                        </div>
                     </div>
                 </div>
             </section>
@@ -797,12 +793,14 @@ State University <sup><i style="color: #0563bb;" class="fa fa-external-link" sty
     </main>
 
     <footer id="footer">
-        <div class="container footer-bar">
-            <div class="copyright">&copy; <span class="year">2026</span> Rahul Sheth</div>
+        <div class="container">
             <div class="social-links">
                 <a href="https://www.linkedin.com/in/rsheth599/" class="soc soc-linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="bx bxl-linkedin"></i></a>
                 <a href="https://github.com/rahul2805" class="soc soc-github" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="bx bxl-github"></i></a>
                 <a href="mailto:rahulsheth2012@gmail.com" class="soc soc-email" aria-label="Email" title="Email"><i class="bx bx-envelope"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; Copyright <strong><span>Rahul Sheth</span></strong>. All Rights Reserved. Last Updated on December 6, 2026 (Timezone: PT).
             </div>
         </div>
     </footer>
@@ -894,30 +892,6 @@ State University <sup><i style="color: #0563bb;" class="fa fa-external-link" sty
         })();
     </script>
 
-    <script>
-        (function () {
-            var y = document.querySelector('#footer .year'); if (y) y.textContent = new Date().getFullYear();
-            var btn = document.querySelector('.btn-copy'); if (!btn) return;
-            var label = btn.querySelector('span'), icon = btn.querySelector('i'), timer;
-            function done() {
-                btn.classList.add('copied'); label.textContent = 'Copied!'; icon.className = 'bx bx-check';
-                clearTimeout(timer);
-                timer = setTimeout(function () { btn.classList.remove('copied'); label.textContent = 'Copy email'; icon.className = 'bx bx-copy'; }, 1800);
-            }
-            btn.addEventListener('click', function () {
-                var text = btn.getAttribute('data-email');
-                if (navigator.clipboard && window.isSecureContext) {
-                    navigator.clipboard.writeText(text).then(done, fallback);
-                } else { fallback(); }
-                function fallback() {
-                    var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
-                    t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
-                    try { document.execCommand('copy'); done(); } catch (e) {}
-                    document.body.removeChild(t);
-                }
-            });
-        })();
-    </script>
 </body>
 
 </html>

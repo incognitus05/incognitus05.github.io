@@ -1472,7 +1472,7 @@ html.dark .proj-tags li { background: rgba(255, 255, 255, .04); }
 .contact-card {
     max-width: 640px;
     margin: 0 auto;
-    padding: 40px 32px 34px;
+    padding: 36px 32px;
     text-align: center;
     border-radius: 22px;
     background: var(--card);
@@ -1497,42 +1497,7 @@ html.dark .contact-card { background: rgba(19, 28, 46, .72); -webkit-backdrop-fi
     word-break: break-all;
 }
 .contact-email:hover { opacity: .85; }
-.contact-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.contact-actions .btn-copy,
-.contact-actions .btn-mail {
-    display: inline-flex; align-items: center; gap: 8px;
-    height: 46px; padding: 0 20px;
-    border-radius: 999px;
-    font-size: 15px; font-weight: 600;
-    cursor: pointer;
-    transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
-}
-.contact-actions i { font-size: 19px; }
-.btn-copy { background: transparent; color: var(--text); border: 1px solid var(--border); }
-html.dark .btn-copy { border-color: rgba(148, 163, 184, .28); }
-.btn-copy:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
-.btn-copy.copied { border-color: #059669; color: #059669; }
-html.dark .btn-copy.copied { border-color: #34d399; color: #34d399; }
-.btn-mail { background: var(--grad); color: #fff !important; border: 0; }
-.btn-mail:hover { transform: translateY(-2px); opacity: 1; color: #fff !important; }
 
-/* ==========================================================================
-   Footer: one slim bar
-   ========================================================================== */
-#footer { padding: 0 !important; }
-#footer .footer-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    padding: 22px 15px;
-    max-width: 1040px;
-}
-#footer .footer-bar .copyright { margin: 0 !important; font-size: 14px; color: var(--muted); }
-#footer .footer-bar .social-links { margin: 0; gap: 10px; justify-content: flex-end; }
-#footer .footer-bar .social-links a.soc { width: 40px !important; height: 40px !important; }
-#footer .footer-bar .social-links a.soc i { font-size: 19px !important; }
-@media (max-width: 768px) {
-    #footer .footer-bar { flex-direction: column-reverse; gap: 14px; padding: 24px 15px 28px; }
-    #footer .footer-bar .social-links { justify-content: center; }
-}
 
 /* ==========================================================================
    Dock: always dark frosted; compact tooltip with arrow
@@ -1574,3 +1539,4 @@ html.dark .btn-copy.copied { border-color: #34d399; color: #34d399; }
         border-radius: 1px;
     }
 }
+@media (max-width: 768px) { #footer { padding-bottom: 86px !important; } }
