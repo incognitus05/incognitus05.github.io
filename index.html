@@ -29,7 +29,7 @@
     <link href="assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet">
     <link href="assets/vendor/aos/aos.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
-    <link href="assets/css/modern.css?v=14" rel="stylesheet">
+    <link href="assets/css/modern.css?v=16" rel="stylesheet">
     <script>
         try { if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
     </script>
@@ -880,7 +880,9 @@ May 2022</span>
             var bar = document.querySelector('.scroll-progress');
             function onScroll() {
                 var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-                bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+                var ratio = max > 0 ? h.scrollTop / max : 0;
+                bar.style.transform = 'scaleX(' + ratio + ')';
+                h.style.setProperty('--p', ratio.toFixed(4));
             }
             window.addEventListener('scroll', onScroll, { passive: true });
             onScroll();
