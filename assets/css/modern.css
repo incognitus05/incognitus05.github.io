@@ -974,3 +974,23 @@ html.dark #experience .tl-meta span.tl-logo:not(.tl-logo-dark) { border-color: t
     #experience .tl-meta span.tl-logo.tl-logo-wide { padding: 0 12px; }
     #experience .tl-meta span.tl-logo.tl-logo-wide img { height: 15px; max-height: 15px; }
 }
+
+/* ---------- Inline links inside bullets ---------- */
+a.inline-link {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color .2s, color .2s;
+}
+html.dark a.inline-link { color: #7cb4ff; }
+a.inline-link::after {
+    content: "\2197";
+    font-size: .8em;
+    margin-left: 2px;
+    text-decoration: none;
+    display: inline-block;
+}
+a.inline-link:hover { text-decoration-color: currentColor; opacity: 1; }
