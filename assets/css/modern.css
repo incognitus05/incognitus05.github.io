@@ -1291,3 +1291,8 @@ html.dark .skills-box img[alt="elasticsearch"] { filter: drop-shadow(0 0 0.6px r
     border-radius: 50% !important;
 }
 #hero .social-links a.soc i { font-size: 22px !important; }
+
+/* back-to-top shown by class (no per-scroll jQuery fades) */
+.back-to-top { display: flex !important; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+.back-to-top.show { opacity: 1; visibility: visible; transform: none; }
+.back-to-top.show:hover { transform: translateY(-3px); }

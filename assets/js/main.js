@@ -11,8 +11,8 @@
     function fastScrollTo(y) {
         var html = document.documentElement;
         var start = window.pageYOffset, dist = y - start;
-        if (Math.abs(dist) < 2) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { window.scrollTo(0, y); return; }
+        if (Math.abs(dist) < 2) return 0;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { window.scrollTo(0, y); return 0; }
         var dur = Math.min(1200, 600 + Math.abs(dist) / 12), t0 = null;
         var prev = html.style.scrollBehavior;
         html.style.scrollBehavior = 'auto';
@@ -24,6 +24,7 @@
             if (p < 1) requestAnimationFrame(step); else html.style.scrollBehavior = prev;
         }
         requestAnimationFrame(step);
+        return dur;
     }
 
 
@@ -50,22 +51,26 @@
         });
     }
 
-    // Smooth scroll for the navigation menu and links with .scrollto classes
+    // Menu: smooth scroll, highlight the clicked item immediately and keep it during the glide
+    var navLockUntil = 0;
+    function setActiveNav(hash) {
+        var items = document.querySelectorAll('.nav-menu li');
+        for (var i = 0; i < items.length; i++) {
+            var a = items[i].querySelector('a');
+            items[i].classList.toggle('active', !!a && a.hash === hash);
+        }
+    }
     $(document).on('click', '.nav-menu a, .scrollto', function(e) {
         if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
-            var target = $(this.hash);
-            if (target.length) {
+            var target = document.querySelector(this.hash);
+            if (target) {
                 e.preventDefault();
-
-                var scrollto = target.offset().top;
-
-                fastScrollTo(scrollto);
-
-                if ($(this).parents('.nav-menu, .mobile-nav').length) {
-                    $('.nav-menu .active, .mobile-nav .active').removeClass('active');
-                    $(this).closest('li').addClass('active');
-                }
-
+                if (window.revealAll) window.revealAll();
+                var top = target.getBoundingClientRect().top + window.pageYOffset;
+                var max = document.documentElement.scrollHeight - window.innerHeight;
+                var dur = fastScrollTo(Math.min(top, max));
+                setActiveNav(this.hash);
+                navLockUntil = Date.now() + dur + 150;
                 if ($('body').hasClass('mobile-nav-active')) {
                     $('body').removeClass('mobile-nav-active');
                     $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
@@ -101,37 +106,38 @@
         }
     });
 
-    // Navigation active state on scroll
-    var nav_sections = $('section');
-    var main_nav = $('.nav-menu, #mobile-nav');
-
-    $(window).on('scroll', function() {
-        var cur_pos = $(this).scrollTop() + 300;
-
-        nav_sections.each(function() {
-            var top = $(this).offset().top,
-                bottom = top + $(this).outerHeight();
-
-            if (cur_pos >= top && cur_pos <= bottom) {
-                if (cur_pos <= bottom) {
-                    main_nav.find('li').removeClass('active');
-                }
-                main_nav.find('a[href="#' + $(this).attr('id') + '"]').parent('li').addClass('active');
-            }
-            if (cur_pos < 200) {
-                $(".nav-menu ul:first li:first").addClass('active');
-            }
+    // One lightweight scroll handler: current-section highlight + back-to-top visibility
+    var navHashes = [];
+    $('.nav-menu a[href^="#"]').each(function() { if (document.querySelector(this.hash)) navHashes.push(this.hash); });
+    var navTops = [];
+    function measureSections() {
+        navTops = navHashes.map(function(h) {
+            return document.querySelector(h).getBoundingClientRect().top + window.pageYOffset;
         });
-    });
-
-    // Back to top button
-    $(window).scroll(function() {
-        if ($(this).scrollTop() > 100) {
-            $('.back-to-top').fadeIn('slow');
+    }
+    var btt = document.querySelector('.back-to-top');
+    var ticking = false;
+    function onScrollFrame() {
+        ticking = false;
+        var y = window.pageYOffset, vh = window.innerHeight;
+        if (btt) btt.classList.toggle('show', y > 100);
+        if (Date.now() < navLockUntil || !navTops.length) return;
+        var current = navHashes[0];
+        if (y + vh >= document.documentElement.scrollHeight - 4) {
+            current = navHashes[navHashes.length - 1];
         } else {
-            $('.back-to-top').fadeOut('slow');
+            var probe = y + vh * 0.35;
+            for (var i = 0; i < navTops.length; i++) { if (navTops[i] <= probe) current = navHashes[i]; }
         }
-    });
+        setActiveNav(current);
+    }
+    window.addEventListener('scroll', function() {
+        if (!ticking) { ticking = true; requestAnimationFrame(onScrollFrame); }
+    }, { passive: true });
+    window.addEventListener('resize', function() { measureSections(); onScrollFrame(); });
+    $(window).on('load', function() { measureSections(); onScrollFrame(); });
+    measureSections();
+    onScrollFrame();
 
     $('.back-to-top').click(function() {
         fastScrollTo(0);
