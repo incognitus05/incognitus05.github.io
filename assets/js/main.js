@@ -73,7 +73,7 @@
                 navLockUntil = Date.now() + dur + 150;
                 if ($('body').hasClass('mobile-nav-active')) {
                     $('body').removeClass('mobile-nav-active');
-                    $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
+                    $('.mobile-nav-toggle').toggleClass('bi-list bi-x');
                 }
                 return false;
             }
@@ -93,7 +93,7 @@
 
     $(document).on('click', '.mobile-nav-toggle', function(e) {
         $('body').toggleClass('mobile-nav-active');
-        $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
+        $('.mobile-nav-toggle').toggleClass('bi-list bi-x');
     });
 
     $(document).click(function(e) {
@@ -101,7 +101,7 @@
         if (!container.is(e.target) && container.has(e.target).length === 0) {
             if ($('body').hasClass('mobile-nav-active')) {
                 $('body').removeClass('mobile-nav-active');
-                $('.mobile-nav-toggle i').toggleClass('icofont-navigation-menu icofont-close');
+                $('.mobile-nav-toggle').toggleClass('bi-list bi-x');
             }
         }
     });
