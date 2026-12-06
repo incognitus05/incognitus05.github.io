@@ -994,3 +994,28 @@ a.inline-link::after {
     display: inline-block;
 }
 a.inline-link:hover { text-decoration-color: currentColor; opacity: 1; }
+
+/* ---------- Back-to-top button: white arrow, centered ---------- */
+.back-to-top {
+    width: 46px; height: 46px;
+    right: 20px; bottom: 20px;
+    border-radius: 14px;
+    background: var(--grad);
+    box-shadow: 0 10px 24px rgba(99, 102, 241, .35);
+    align-items: center;
+    justify-content: center;
+    transition: transform .2s, box-shadow .2s;
+}
+.back-to-top[style*="block"] { display: flex !important; }
+.back-to-top i {
+    position: static;
+    color: #ffffff !important;
+    font-size: 26px;
+    line-height: 1;
+}
+.back-to-top:hover {
+    background: var(--grad);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(99, 102, 241, .45);
+}
+.back-to-top i { display: block; width: 100%; text-align: center; line-height: 46px; }
