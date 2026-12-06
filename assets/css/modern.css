@@ -1131,3 +1131,5 @@ html.dark .skills-box img[alt="kafka"],
 html.dark .skills-box img[alt="cassandra"] { filter: invert(1) brightness(1.1); }
 html.dark .skills-box img[alt="mysql"] { filter: brightness(2.2) saturate(1.2); }
 .skills-content { max-width: 1030px; }
+html.dark .skills-box img[alt="linuxp"] { filter: invert(1) brightness(1.05); }
+html.dark .skills-box img[alt="elasticsearch"] { filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, .9)) drop-shadow(0 0 0.6px rgba(255, 255, 255, .6)); }
