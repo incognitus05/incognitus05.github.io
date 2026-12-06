@@ -1461,3 +1461,7 @@ html.dark .proj-tags li { background: rgba(255, 255, 255, .04); }
     padding: 26px 28px !important;
 }
 @media (min-width: 992px) { #footer { margin-left: 0; padding-left: 100px; } }
+/* breathing room between the Contact card and the footer line */
+#main #contact { padding-bottom: 96px !important; }
+#contact .icon-box { margin-bottom: 0 !important; }
+@media (max-width: 768px) { #main #contact { padding-bottom: 64px !important; } }
