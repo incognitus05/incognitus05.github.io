@@ -1300,3 +1300,24 @@ html.dark .skills-box img[alt="elasticsearch"] { filter: drop-shadow(0 0 0.6px r
 @media (min-width: 992px) {
     #header { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
 }
+
+/* ---------- Footer social links: match the hero buttons ---------- */
+#footer .social-links { display: flex; justify-content: center; gap: 12px; }
+#footer .social-links a.soc {
+    width: 46px !important; height: 46px !important;
+    margin: 0 !important;
+    display: inline-flex !important; align-items: center; justify-content: center;
+    border-radius: 50% !important;
+    background: var(--card) !important;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+#footer .social-links a.soc i { font-size: 21px !important; color: var(--text) !important; transition: transform .25s ease, color .2s; }
+#footer .social-links a.soc:hover { transform: translateY(-3px); border-color: transparent; }
+#footer .social-links a.soc:hover i { transform: scale(1.12) rotate(-6deg); color: #fff !important; }
+#footer .social-links a.soc-linkedin:hover { background: #0a66c2 !important; box-shadow: 0 10px 24px rgba(10, 102, 194, .4); }
+#footer .social-links a.soc-email:hover { background: #ea4335 !important; box-shadow: 0 10px 24px rgba(234, 67, 53, .4); }
+#footer .social-links a.soc-github:hover { background: #24292f !important; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+html.dark #footer .social-links a.soc-github:hover { background: #f6f8fa !important; }
+html.dark #footer .social-links a.soc-github:hover i { color: #24292f !important; }
