@@ -948,3 +948,29 @@ html.dark #experience .tl-meta span.tl-logo:not(.tl-logo-dark) { border-color: t
     #education > .container .col-md-5.icon-box { margin-bottom: 20px; }
     #education > .container .col-md-5.icon-box:last-child { margin-bottom: 0; }
 }
+
+/* ---------- Square company icons ---------- */
+#experience .tl-meta span.tl-logo {
+    width: 64px; height: 64px;
+    padding: 9px;
+    border-radius: 16px;
+    background: #ffffff;
+    margin-bottom: 16px;
+}
+#experience .tl-meta span.tl-logo img { max-height: 100%; max-width: 100%; }
+@media (max-width: 768px) {
+    #experience .tl-meta span.tl-logo { width: 54px; height: 54px; padding: 7px; border-radius: 14px; }
+    #experience .tl-meta span.tl-logo img { max-height: 100%; }
+}
+#experience .tl-meta span.tl-logo { padding: 6px; }
+#experience .tl-meta span.tl-logo.tl-logo-wide { width: auto; padding: 0 14px; }
+#experience .tl-meta span.tl-logo.tl-logo-wide img { height: 18px; max-height: 18px; width: auto; max-width: none; }
+
+/* ---------- Space between About text and the interest cards ---------- */
+.interests { margin-top: 64px; }
+@media (max-width: 768px) {
+    .interests { margin-top: 40px; }
+    #experience .tl-meta span.tl-logo { padding: 5px; }
+    #experience .tl-meta span.tl-logo.tl-logo-wide { padding: 0 12px; }
+    #experience .tl-meta span.tl-logo.tl-logo-wide img { height: 15px; max-height: 15px; }
+}
