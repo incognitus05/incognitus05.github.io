@@ -904,3 +904,30 @@ html.dark .metric { color: #7cb4ff; }
     #experience .tl-body ul li { font-size: 15px; }
 }
 #experience .tl-meta span.tl-badge { display: inline-flex; line-height: 1; }
+
+/* ---------- Company logo tiles in the timeline ---------- */
+#experience .tl-meta span.tl-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px; height: 58px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+#experience .tl-meta span.tl-logo-dark { background: #0b1220; border-color: #1f2a40; }
+#experience .tl-meta span.tl-logo img {
+    max-width: 100%;
+    max-height: 36px;
+    width: auto; height: auto;
+    object-fit: contain;
+    display: block;
+}
+html.dark #experience .tl-meta span.tl-logo:not(.tl-logo-dark) { border-color: transparent; }
+@media (max-width: 768px) {
+    #experience .tl-meta span.tl-logo { width: 128px; height: 50px; margin-bottom: 12px; }
+    #experience .tl-meta span.tl-logo img { max-height: 30px; }
+}
