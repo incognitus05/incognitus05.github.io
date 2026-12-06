@@ -1321,3 +1321,13 @@ html.dark .skills-box img[alt="elasticsearch"] { filter: drop-shadow(0 0 0.6px r
 #footer .social-links a.soc-github:hover { background: #24292f !important; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
 html.dark #footer .social-links a.soc-github:hover { background: #f6f8fa !important; }
 html.dark #footer .social-links a.soc-github:hover i { color: #24292f !important; }
+
+/* social buttons: no coloured glow on hover (fill + lift only) */
+#hero .social-links a.soc:hover,
+#hero .social-links a.soc-linkedin:hover,
+#hero .social-links a.soc-github:hover,
+#hero .social-links a.soc-email:hover { box-shadow: 0 8px 24px rgba(0, 0, 0, .25) !important; }
+#footer .social-links a.soc:hover,
+#footer .social-links a.soc-linkedin:hover,
+#footer .social-links a.soc-github:hover,
+#footer .social-links a.soc-email:hover { box-shadow: var(--shadow) !important; }
