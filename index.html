@@ -36,6 +36,7 @@
 </head>
 
 <body>
+    <div class="scroll-progress"></div>
 
     <!-- <button type="button" class="mobile-nav-toggle d-xl-none"><i class="icofont-navigation-menu"></i></button> -->
     <i class="bi bi-list mobile-nav-toggle d-lg-none"></i>
@@ -834,6 +835,36 @@ May 2022</span>
     <script src="assets/vendor/typed.js/typed.min.js"></script>
     <script src="assets/vendor/aos/aos.js"></script>
     <script src="assets/js/main.js"></script>
+    <script>
+        (function () {
+            var bar = document.querySelector('.scroll-progress');
+            function onScroll() {
+                var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+                bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+            var els = document.querySelectorAll('.section-title, .services .icon-box, .skills-box, .interests .icon-box, .about .content, .about img');
+            document.documentElement.classList.add('js-reveal');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    var el = e.target;
+                    el.classList.add('in');
+                    io.unobserve(el);
+                    setTimeout(function () { el.classList.remove('reveal'); el.style.removeProperty('--d'); }, 1100);
+                });
+            }, { rootMargin: '0px 0px -5% 0px', threshold: 0.05 });
+            els.forEach(function (el) {
+                var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+                el.style.setProperty('--d', Math.min(i * 40, 400) + 'ms');
+                el.classList.add('reveal');
+                io.observe(el);
+            });
+        })();
+    </script>
 </body>
 
 </html>
