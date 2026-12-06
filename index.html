@@ -15,6 +15,8 @@
     <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="assets/vendor/icofont/icofont.min.css" rel="stylesheet">
     <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
@@ -27,6 +29,10 @@
     <link href="assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet">
     <link href="assets/vendor/aos/aos.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/modern.css" rel="stylesheet">
+    <script>
+        try { if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
+    </script>
 </head>
 
 <body>
@@ -800,7 +806,19 @@ May 2022</span>
     </footer>
     <a href="#" class="back-to-top"><i style="color: #0563bb;" class="bx
                 bx-up-arrow-alt"></i></a>
-    <div id="preloader"></div>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><i class="bx bx-moon"></i></button>
+    <script>
+        (function () {
+            var btn = document.querySelector('.theme-toggle'), icon = btn.querySelector('i');
+            function sync() { icon.className = document.documentElement.classList.contains('dark') ? 'bx bx-sun' : 'bx bx-moon'; }
+            sync();
+            btn.addEventListener('click', function () {
+                var dark = document.documentElement.classList.toggle('dark');
+                try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+                sync();
+            });
+        })();
+    </script>
 
     <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
     <script src="assets/vendor/jquery/jquery.min.js"></script>
