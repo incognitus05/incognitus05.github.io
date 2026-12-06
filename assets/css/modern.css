@@ -1598,3 +1598,4 @@ html.dark .contact-card { background: rgba(19, 28, 46, .72); -webkit-backdrop-fi
 #hero .hero-cta + .social-links { margin-top: 26px; }
 @media (max-width: 992px) { .hero-cta { justify-content: center; } }
 @media (max-width: 400px) { .btn-hero { height: 46px; padding: 0 18px; font-size: 14.5px; } }
+.about .content h3 + ul.highlights { margin-top: 14px; }
