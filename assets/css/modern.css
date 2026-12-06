@@ -1283,3 +1283,11 @@ html.dark .skills-box img[alt="elasticsearch"] { filter: drop-shadow(0 0 0.6px r
     #header .nav-menu li:hover > a span,
     #header .nav-menu li > a:focus-visible span { opacity: 1; transform: translate(0, -50%); }
 }
+/* hero links: icon-only round buttons (labels removed) */
+#hero .social-links a.soc {
+    width: 50px !important; height: 50px !important;
+    padding: 0; gap: 0;
+    justify-content: center;
+    border-radius: 50% !important;
+}
+#hero .social-links a.soc i { font-size: 22px !important; }
