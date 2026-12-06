@@ -7,6 +7,26 @@
 !(function($) {
     "use strict";
 
+    // Quick, consistent smooth scroll (max ~0.6s regardless of distance)
+    function fastScrollTo(y) {
+        var html = document.documentElement;
+        var start = window.pageYOffset, dist = y - start;
+        if (Math.abs(dist) < 2) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { window.scrollTo(0, y); return; }
+        var dur = Math.min(600, 250 + Math.abs(dist) / 20), t0 = null;
+        var prev = html.style.scrollBehavior;
+        html.style.scrollBehavior = 'auto';
+        function step(ts) {
+            if (t0 === null) t0 = ts;
+            var p = Math.min(1, (ts - t0) / dur);
+            var e = 1 - Math.pow(1 - p, 3);
+            window.scrollTo(0, start + dist * e);
+            if (p < 1) requestAnimationFrame(step); else html.style.scrollBehavior = prev;
+        }
+        requestAnimationFrame(step);
+    }
+
+
     // Preloader
     $(window).on('load', function() {
         if ($('#preloader').length) {
@@ -39,9 +59,7 @@
 
                 var scrollto = target.offset().top;
 
-                $('html, body').animate({
-                    scrollTop: scrollto
-                }, 1500, 'easeInOutExpo');
+                fastScrollTo(scrollto);
 
                 if ($(this).parents('.nav-menu, .mobile-nav').length) {
                     $('.nav-menu .active, .mobile-nav .active').removeClass('active');
@@ -63,9 +81,7 @@
             var initial_nav = window.location.hash;
             if ($(initial_nav).length) {
                 var scrollto = $(initial_nav).offset().top;
-                $('html, body').animate({
-                    scrollTop: scrollto
-                }, 1500, 'easeInOutExpo');
+                fastScrollTo(scrollto);
             }
         }
     });
@@ -118,9 +134,7 @@
     });
 
     $('.back-to-top').click(function() {
-        $('html, body').animate({
-            scrollTop: 0
-        }, 1500, 'easeInOutExpo');
+        fastScrollTo(0);
         return false;
     });
 

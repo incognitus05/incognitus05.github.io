@@ -1078,3 +1078,37 @@ html.dark .back-to-top::after { background: #111a2e; }
 .back-to-top i { top: 0; left: 0; }
 .interests .icon-box::after { background: var(--c); }
 .interests .icon-box:hover { box-shadow: 0 16px 40px color-mix(in srgb, var(--c) 18%, transparent), var(--shadow); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- Education: two equal cards, truly centred ---------- */
+#education > .container .row > .col-lg-12 {
+    display: flex !important;
+    justify-content: center;
+    align-items: stretch;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+#education > .container .col-md-1.icon-box { display: none !important; }
+#education > .container .col-md-5.icon-box {
+    flex: 1 1 0;
+    max-width: 480px;
+    min-width: 0;
+    display: flex !important;
+    flex-direction: column;
+    margin: 0 !important;
+}
+#education > .container .col-md-5.icon-box > img {
+    height: 150px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 18px;
+}
+#education > .container .col-md-5.icon-box > br { display: none; }
+#education > .container .col-md-5.icon-box h6:nth-last-of-type(2) { margin-top: 14px; }
+@media (max-width: 768px) {
+    #education > .container .row > .col-lg-12 { flex-direction: column; gap: 20px; }
+    #education > .container .col-md-5.icon-box { max-width: none; }
+}
+@media (max-width: 768px) {
+    #education > .container .col-md-5.icon-box { flex: 0 0 auto; width: 100%; }
+}
