@@ -659,3 +659,248 @@ html.js-reveal .reveal {
     .about .col-lg-4 { text-align: center; }
     .about img.img-fluid { width: 240px !important; max-width: 70%; height: auto; margin: 0 auto 8px; }
 }
+
+/* ==========================================================================
+   v3 — editorial timeline, unified backgrounds, spacing & footer fixes
+   ========================================================================== */
+
+/* ---------- One continuous background (no stripes from nested sections) ---------- */
+#main section,
+#education, #experience, #skills, #portfolio, #contact,
+html.dark #experience { background: transparent !important; }
+#education, #portfolio { padding-bottom: 0; }
+.interests { padding-top: 8px; padding-bottom: 32px; }
+.interests .row > div { margin-top: 0 !important; }
+.interests .icon-box { height: calc(100% - 16px); }
+
+/* ---------- About highlights: proper hanging indent ---------- */
+.about .content ul.highlights { list-style: none; padding: 0; margin: 4px 0 0; }
+.about .content ul.highlights li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 6px 0;
+    line-height: 1.6;
+}
+.about .content ul.highlights li i {
+    flex: 0 0 auto;
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--accent);
+}
+
+/* ---------- Card hover lift (AOS used to block it) ---------- */
+#education > .container .col-md-5.icon-box:hover,
+#portfolio > .container .icon-box:hover { transform: translateY(-3px) !important; }
+
+/* ---------- Projects rail only on project cards, not Contact ---------- */
+#portfolio .icon-box::before { content: none; }
+#portfolio > .container .icon-box::before {
+    content: "";
+    position: absolute; left: -1px; top: 22px; bottom: 22px;
+    width: 4px; border-radius: 4px;
+    background: linear-gradient(180deg, #3b82f6, #8b5cf6, #06b6d4);
+}
+#contact .icon-box { border-left: 1px solid var(--border) !important; }
+
+/* ---------- Experience: editorial timeline (company | line | role) ---------- */
+#experience .row > .col-lg-12 { padding-left: 15px; max-width: 1040px; margin: 0 auto; }
+#experience .row > .col-lg-12::before { content: none; }
+
+#experience .row > .col-lg-12 > .icon-box {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 84px;
+    align-content: start;
+    position: relative;
+    margin: 0 !important;
+    padding: 0 0 52px 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+#experience .row > .col-lg-12 > .icon-box:hover { box-shadow: none !important; }
+#experience .row > .col-lg-12 > .icon-box > br { display: none; }
+
+/* the vertical line (one segment per job, joined) */
+#experience .row > .col-lg-12 > .icon-box::after {
+    content: "";
+    position: absolute;
+    left: 281px; top: 0; bottom: 0;
+    width: 2px;
+    padding: 0;
+    border-radius: 0;
+    background: linear-gradient(180deg, rgba(99, 102, 241, .55), rgba(6, 182, 212, .35));
+    -webkit-mask: none; mask: none;
+    opacity: 1;
+}
+#experience .row > .col-lg-12 > .icon-box:first-child::after { top: 12px; }
+#experience .row > .col-lg-12 > .icon-box:last-child::after { bottom: auto; height: 12px; }
+#experience .row > .col-lg-12 > .icon-box:only-child::after { display: none; }
+
+/* the dot */
+#experience .row > .col-lg-12 > .icon-box::before {
+    content: "";
+    position: absolute;
+    left: 273px; top: 4px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid #6366f1;
+    box-shadow: 0 0 0 5px rgba(99, 102, 241, .12);
+    z-index: 1;
+    transition: transform .25s, box-shadow .25s;
+}
+#experience .row > .col-lg-12 > .icon-box:first-child::before {
+    background: var(--grad);
+    border-color: #c7d2fe;
+}
+#experience .row > .col-lg-12 > .icon-box:hover::before {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 7px rgba(99, 102, 241, .2);
+}
+
+/* left column: company, dates, location */
+#experience .row > .col-lg-12 > .icon-box { text-align: left; grid-template-rows: none; }
+#experience .tl-meta { grid-column: 1; }
+#experience .tl-body { grid-column: 2; }
+#experience .tl-meta h4 { margin: 0 0 8px; line-height: 1.25; }
+#experience .tl-meta h4 a { font-size: 22px; font-weight: 700; }
+#experience .tl-meta h4 br { display: none; }
+#experience .tl-meta span { float: none !important; display: block; }
+#experience .row > .col-lg-12 > .icon-box .tl-meta h5 {
+    display: block;
+    text-align: left;
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--text-2) !important;
+    padding: 0 !important;
+    margin: 0 0 4px;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    border-radius: 0;
+}
+#experience .tl-meta h6 { font-size: 13px; font-weight: 500; margin: 0; }
+
+/* right column: role + bullets */
+#experience .tl-body h4 { margin: 0 0 10px; line-height: 1.3; }
+#experience .tl-body h4 em { font-size: 20px; font-weight: 600; }
+#experience .tl-body ul { margin: 0; padding-left: 1.1rem; }
+#experience .tl-body ul li { margin-bottom: 8px; }
+
+/* ---------- Footer social icons: clearly visible ---------- */
+#footer .social-links a {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 44px; height: 44px;
+    margin: 0 5px;
+    border-radius: 12px;
+    background: var(--card) !important;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform .2s, background .2s;
+}
+#footer .social-links a i { color: var(--text) !important; font-size: 20px; line-height: 1; }
+#footer .social-links a:hover { background: var(--grad) !important; border-color: transparent; transform: translateY(-2px); }
+#footer .social-links a:hover i { color: #fff !important; }
+#footer { padding: 40px 0 32px; }
+#footer .copyright { margin-top: 18px; }
+
+/* ---------- Mobile timeline: single column ---------- */
+@media (max-width: 768px) {
+    #experience .row > .col-lg-12 > .icon-box {
+        grid-template-columns: 1fr;
+        padding: 0 0 40px 34px !important;
+    }
+    #experience .row > .col-lg-12 > .icon-box::after { left: 8px; }
+    #experience .row > .col-lg-12 > .icon-box::before { left: 0; top: 4px; }
+    #experience .tl-meta, #experience .tl-body { grid-column: 1; }
+    #experience .tl-meta { margin-bottom: 12px; }
+}
+
+
+/* ==========================================================================
+   v4 — timeline polish inspired by editorial portfolio layouts
+   ========================================================================== */
+.section-title h2 { font-size: clamp(32px, 4vw, 44px); }
+
+#experience .row > .col-lg-12 { max-width: 1080px; }
+#experience .row > .col-lg-12 > .icon-box {
+    grid-template-columns: 260px 1fr;
+    column-gap: 100px;
+    padding-bottom: 76px !important;
+}
+/* line + dots: calm grey, current role highlighted */
+#experience .row > .col-lg-12 > .icon-box::after {
+    left: 309px;
+    background: rgba(148, 163, 184, .28);
+}
+html:not(.dark) #experience .row > .col-lg-12 > .icon-box::after { background: #dbe2ea; }
+#experience .row > .col-lg-12 > .icon-box:first-child::after { top: 16px; }
+#experience .row > .col-lg-12 > .icon-box:last-child::after { height: 16px; }
+#experience .row > .col-lg-12 > .icon-box::before {
+    left: 301px; top: 8px;
+    border: 3px solid #94a3b8;
+    background: var(--bg);
+    box-shadow: none;
+}
+#experience .row > .col-lg-12 > .icon-box:first-child::before {
+    background: #3b82f6;
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, .18);
+    animation: pulse 2.4s ease-out infinite;
+}
+#experience .row > .col-lg-12 > .icon-box:hover::before { border-color: #3b82f6; }
+
+/* left column */
+#experience .tl-meta { display: flex; flex-direction: column; align-items: flex-start; }
+.tl-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; height: 44px; padding: 0 8px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--b), color-mix(in srgb, var(--b) 55%, #ffffff 0%));
+    background: var(--b);
+    color: #fff;
+    font-weight: 800; font-size: 16px; letter-spacing: .02em;
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--b) 35%, transparent);
+}
+#experience .tl-meta h4 a {
+    font-size: 28px !important;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: none !important;
+    -webkit-text-fill-color: var(--text) !important;
+    color: var(--text) !important;
+}
+#experience .tl-meta h4 a sup i { -webkit-text-fill-color: var(--muted) !important; font-size: 11px !important; }
+#experience .tl-meta h4 a:hover { -webkit-text-fill-color: var(--accent) !important; }
+#experience .row > .col-lg-12 > .icon-box .tl-meta h5 { font-size: 15px !important; color: var(--text-2) !important; margin-bottom: 6px; }
+#experience .tl-meta h6 { font-size: 14px; color: var(--muted) !important; }
+
+/* right column */
+#experience .tl-body h4 { margin: 2px 0 14px; }
+#experience .tl-body h4 em { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+#experience .tl-body ul li { font-size: 16px; line-height: 1.75; margin-bottom: 10px; color: var(--text-2); }
+.metric { color: var(--accent); font-weight: 600; }
+html.dark .metric { color: #7cb4ff; }
+
+@media (max-width: 991px) {
+    #experience .row > .col-lg-12 > .icon-box { grid-template-columns: 200px 1fr; column-gap: 64px; }
+    #experience .row > .col-lg-12 > .icon-box::after { left: 231px; }
+    #experience .row > .col-lg-12 > .icon-box::before { left: 223px; }
+}
+@media (max-width: 768px) {
+    #experience .row > .col-lg-12 > .icon-box { grid-template-columns: 1fr; padding: 0 0 52px 36px !important; }
+    #experience .row > .col-lg-12 > .icon-box::after { left: 8px; }
+    #experience .row > .col-lg-12 > .icon-box::before { left: 0; top: 12px; }
+    .tl-badge { min-width: 38px; height: 38px; font-size: 14px; margin-bottom: 10px; }
+    #experience .tl-meta h4 a { font-size: 24px !important; }
+    #experience .tl-body h4 em { font-size: 21px; }
+    #experience .tl-body ul li { font-size: 15px; }
+}
+#experience .tl-meta span.tl-badge { display: inline-flex; line-height: 1; }
