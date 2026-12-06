@@ -1150,3 +1150,136 @@ html.dark .skills-box img[alt="elasticsearch"] { filter: drop-shadow(0 0 0.6px r
 .section-title h2 { font-weight: 700; }
 #experience .tl-meta h4 a { font-weight: 700; }
 #experience .tl-body h4 em { font-weight: 600; }
+
+/* ==========================================================================
+   Side navigation as a floating dock (desktop)
+   ========================================================================== */
+@media (min-width: 992px) {
+    #header {
+        padding: 0 0 0 18px;
+        opacity: 0;
+        transform: translateX(-14px);
+        pointer-events: none;
+        transition: opacity .35s ease, transform .35s ease;
+    }
+    body.past-hero #header { opacity: 1; transform: none; pointer-events: auto; }
+
+    #header .nav-menu ul {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px;
+        border-radius: 26px;
+        background: rgba(255, 255, 255, .78);
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 32px rgba(15, 23, 42, .10);
+        -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    html.dark #header .nav-menu ul {
+        background: rgba(17, 25, 43, .72);
+        border-color: rgba(148, 163, 184, .16);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+    }
+    #header .nav-menu li { position: relative; }
+
+    /* buttons */
+    #header .nav-menu a,
+    #header .nav-menu a:hover,
+    #header .nav-menu li:hover > a {
+        width: 42px !important;
+        height: 42px;
+        margin: 0;
+        padding: 0;
+        justify-content: center;
+        border-radius: 14px;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+    #header .nav-menu a i { font-size: 20px; color: var(--muted) !important; transition: color .2s, transform .2s; }
+    #header .nav-menu a:hover { background: var(--accent-soft) !important; }
+    #header .nav-menu a:hover i { color: var(--text) !important; }
+
+    /* current section */
+    #header .nav-menu li.active > a {
+        background: var(--grad) !important;
+        box-shadow: 0 6px 16px rgba(99, 102, 241, .35);
+    }
+    #header .nav-menu li.active > a i { color: #fff !important; }
+    #header .nav-menu li.active::before {
+        content: "";
+        position: absolute;
+        left: -8px; top: 50%;
+        width: 3px; height: 18px;
+        margin-top: -9px;
+        border-radius: 3px;
+        background: var(--grad);
+        box-shadow: 0 0 10px rgba(99, 102, 241, .8);
+    }
+
+    /* hover label tooltip */
+    #header .nav-menu a span,
+    #header .nav-menu a:hover span,
+    #header .nav-menu li:hover > a span {
+        display: block !important;
+        position: absolute;
+        left: 54px; top: 50%;
+        transform: translate(-6px, -50%);
+        padding: 6px 10px;
+        border-radius: 8px;
+        white-space: nowrap;
+        font-size: 13px; font-weight: 600;
+        color: var(--text) !important;
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .18s ease, transform .18s ease;
+    }
+    #header .nav-menu a:hover span,
+    #header .nav-menu a:focus-visible span { opacity: 1; transform: translate(0, -50%); }
+
+    /* résumé download, set apart */
+    #header .nav-menu li.nav-resume {
+        margin-top: 4px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+    }
+    html.dark #header .nav-menu li.nav-resume { border-top-color: rgba(148, 163, 184, .16); }
+    #header .nav-menu li.nav-resume > a i { color: var(--accent) !important; }
+}
+
+/* ---------- Hero social links: labelled pills with brand-colour hover ---------- */
+#hero .social-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+@media (max-width: 992px) { #hero .social-links { justify-content: center; } }
+#hero .social-links a.soc {
+    width: auto !important; height: 46px !important;
+    padding: 0 18px 0 14px;
+    margin: 0 !important;
+    display: inline-flex; align-items: center; gap: 8px;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, .06) !important;
+    border: 1px solid rgba(255, 255, 255, .16) !important;
+    color: #e2e8f0;
+    font-size: 15px; font-weight: 600; letter-spacing: .01em;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+    transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+#hero .social-links a.soc i { font-size: 20px !important; color: #e2e8f0 !important; transition: transform .25s ease; }
+#hero .social-links a.soc span { color: #e2e8f0; }
+#hero .social-links a.soc:hover { transform: translateY(-3px); border-color: transparent !important; }
+#hero .social-links a.soc:hover i { transform: scale(1.12) rotate(-6deg); color: #fff !important; }
+#hero .social-links a.soc:hover span { color: #fff; }
+#hero .social-links a.soc-linkedin:hover { background: #0a66c2 !important; box-shadow: 0 12px 28px rgba(10, 102, 194, .45); }
+#hero .social-links a.soc-github:hover { background: #24292f !important; box-shadow: 0 12px 28px rgba(0, 0, 0, .55); border-color: rgba(255,255,255,.28) !important; }
+#hero .social-links a.soc-email:hover { background: #ea4335 !important; box-shadow: 0 12px 28px rgba(234, 67, 53, .45); }
+@media (min-width: 992px) { #header { overflow: visible !important; } }
+#hero .social-links a.soc-github:hover { background: #f6f8fa !important; box-shadow: 0 12px 28px rgba(246, 248, 250, .25); }
+#hero .social-links a.soc-github:hover i, #hero .social-links a.soc-github:hover span { color: #24292f !important; }
+@media (min-width: 992px) {
+    #header .nav-menu li:hover > a span,
+    #header .nav-menu li > a:focus-visible span { opacity: 1; transform: translate(0, -50%); }
+}

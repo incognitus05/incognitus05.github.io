@@ -28,7 +28,7 @@
     <link href="assets/vendor/owl.carousel/assets/owl.carousel.min.css" rel="stylesheet">
     <link href="assets/vendor/aos/aos.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
-    <link href="assets/css/modern.css?v=23" rel="stylesheet">
+    <link href="assets/css/modern.css?v=26" rel="stylesheet">
     <script>
         try { if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
     </script>
@@ -43,25 +43,14 @@
     <header id="header" class="d-flex flex-column justify-content-center">
         <nav class="nav-menu">
             <ul>
-                <li style="color: #0563bb;" class="active"><a href="#hero"><i style="color: #0563bb;" class="bx bx-home"></i>
-<span>Home</span></a></li>
-                <li><a href="#about"><i style="color: #0563bb;" class="bx
-                                bx-user"></i> <span>About</span></a></li>
-                <li><a href="#education"><i style="color: #0563bb;" class="bx bxs-graduation"></i>
-<span>Education</span></a></li>
-                <li><a href="#skills"><i style="color: #0563bb;" class="bx
-                                bx-brain"></i> <span>Skills</span></a></li>
-                <li><a href="#experience"><i style="color: #0563bb;" class="bx bxs-briefcase"></i>
-<span>Experience</span></a></li>
-                <li><a href="#portfolio"><i style="color: #0563bb;" class="bx bxs-graduation"></i>
-<span>Projects</span></a></li>
-                <li><a href="#contact"><i style="color: #0563bb;" class="bx
-                                bx-envelope"></i> <span>Contact</span></a>
-                </li>
-                <li><a href="assets/Rahul_Sheth_Resume.pdf" target="_blank"><i style="color:
-                                #0563bb;" class="bx
-                                bxs-file-doc"></i>
-<span>Download Resume PDF</span></a></li>
+                <li class="active"><a href="#hero" aria-label="Home"><i class="bx bx-home"></i><span>Home</span></a></li>
+                <li><a href="#about" aria-label="About"><i class="bx bx-user"></i><span>About</span></a></li>
+                <li><a href="#education" aria-label="Education"><i class="bx bxs-graduation"></i><span>Education</span></a></li>
+                <li><a href="#skills" aria-label="Skills"><i class="bx bx-brain"></i><span>Skills</span></a></li>
+                <li><a href="#experience" aria-label="Experience"><i class="bx bxs-briefcase"></i><span>Experience</span></a></li>
+                <li><a href="#portfolio" aria-label="Projects"><i class="bx bx-code-block"></i><span>Projects</span></a></li>
+                <li><a href="#contact" aria-label="Contact"><i class="bx bx-envelope"></i><span>Contact</span></a></li>
+                <li class="nav-resume"><a href="assets/Rahul_Sheth_Resume.pdf" target="_blank" rel="noopener" aria-label="Download Resume PDF"><i class="bx bx-download"></i><span>Download Resume PDF</span></a></li>
             </ul>
         </nav>
     </header>
@@ -71,11 +60,9 @@
             <h1>Rahul Ashwin Sheth</h1>
             <p>I'm <span class="typed" style="color: #ffffffe4;" data-typed-items="a Software Engineer,a Backend Engineer,a Distributed Systems Engineer,a Problem Solver"></span></p>
             <div class="social-links">
-                <a href="https://www.linkedin.com/in/rsheth599/" class="linkedin"><i style="color: #ffffffe4;" class="bx bxl-linkedin"></i></a>
-                <a href="https://github.com/rahul2805" class="google-plus"><i style="color: #ffffffe4;" class="bx bxl-github"></i></a>
-                <a href="mailto:rahulsheth2012@gmail.com" class="google-plus"><i style="color: #ffffffe4;" class="bx bxl-gmail"></i></a>
-                <!-- <a href="" class="google-plus"><i style="color: #0563bb;" class="bx bxs-graduation"></i></a> -->
-                <!-- <a href="https://www.instagram.com/rahul.sheth8/" class="instagram"><i style="color: #0563bb;" class="bx bxl-instagram"></i></a> -->
+                <a href="https://www.linkedin.com/in/rsheth599/" class="soc soc-linkedin" target="_blank" rel="noopener"><i class="bx bxl-linkedin"></i><span>LinkedIn</span></a>
+                <a href="https://github.com/rahul2805" class="soc soc-github" target="_blank" rel="noopener"><i class="bx bxl-github"></i><span>GitHub</span></a>
+                <a href="mailto:rahulsheth2012@gmail.com" class="soc soc-email"><i class="bx bx-envelope"></i><span>Email</span></a>
             </div>
         </div>
     </section>
@@ -882,6 +869,7 @@ May 2022</span>
                 var ratio = max > 0 ? h.scrollTop / max : 0;
                 bar.style.transform = 'scaleX(' + ratio + ')';
                 h.style.setProperty('--p', ratio.toFixed(4));
+                document.body.classList.toggle('past-hero', h.scrollTop > window.innerHeight * 0.55);
             }
             window.addEventListener('scroll', onScroll, { passive: true });
             onScroll();
