@@ -1112,3 +1112,22 @@ html.dark .back-to-top::after { background: #111a2e; }
 @media (max-width: 768px) {
     #education > .container .col-md-5.icon-box { flex: 0 0 auto; width: 100%; }
 }
+
+/* ---------- Skills: centre every row (incl. short last rows) ---------- */
+.skills-content {
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (max-width: 768px) { .skills-content { gap: 10px; } }
+
+/* ---------- Dark mode: make black/dim skill icons visible ---------- */
+html.dark .skills-box img[alt="sql"],
+html.dark .skills-box img[alt="kafka"],
+html.dark .skills-box img[alt="cassandra"] { filter: invert(1) brightness(1.1); }
+html.dark .skills-box img[alt="mysql"] { filter: brightness(2.2) saturate(1.2); }
+.skills-content { max-width: 1030px; }
