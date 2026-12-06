@@ -1575,48 +1575,6 @@ html.dark .contact-card { background: rgba(19, 28, 46, .72); -webkit-backdrop-fi
     .contact-card { padding: 26px 16px; }
 }
 
-/* ---------- About: "Currently" card ---------- */
-.now-card {
-    margin: 18px 0 22px;
-    padding: 18px 20px 6px;
-    border-radius: 16px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow);
-}
-html.dark .now-card { background: rgba(19, 28, 46, .72); }
-.now-eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 12px;
-}
-.now-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, .6);
-    animation: nowPulse 2.2s ease-out infinite;
-}
-@keyframes nowPulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .55); } 70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); } }
-@media (prefers-reduced-motion: reduce) { .now-dot { animation: none; } }
-.now-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 24px;
-    margin: 0;
-}
-.now-grid > div { padding: 8px 0 12px; border-top: 1px solid var(--border); }
-html.dark .now-grid > div { border-top-color: rgba(148, 163, 184, .14); }
-.now-grid dt {
-    display: flex; align-items: center; gap: 6px;
-    font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 4px;
-}
-.now-grid dt i { font-size: 15px; color: var(--accent); }
-.now-grid dd { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--text); line-height: 1.4; }
-@media (max-width: 576px) { .now-grid { grid-template-columns: 1fr; } }
-
 /* ---------- Hero call-to-action buttons ---------- */
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .btn-hero {
